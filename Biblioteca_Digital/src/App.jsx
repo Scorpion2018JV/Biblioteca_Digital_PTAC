@@ -7,6 +7,7 @@ import LoanPanel from './components/LoanPanel'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
 import { publish } from '@/lib/eventBus'
+import Footer from './components/Footer'
 
 import { books, genres } from './data/books'
 
@@ -17,6 +18,7 @@ function App() {
   const [loans, setLoans] = useState([])
   const [checkingBookId, setCheckingBookId] = useState(null)
   const [dark, setDark] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
 
   // Alterna entre os temas claro e escuro
   function handleToggleTheme() {
@@ -101,16 +103,30 @@ function App() {
     )
   }
 
-  // Filtra os livros conforme o gênero selecionado
-  const filteredBooks = selectedGenre === 'Todos'
-    ? currentBooks
-    : currentBooks.filter(book => book.genre === selectedGenre)
+  // Filtra os livros pelo gênero e pelo título ou autor
+  const filteredBooks = currentBooks.filter(book => {
+    const matchesGenre = selectedGenre === 'Todos' || book.genre === selectedGenre
+
+    const search = searchTerm.toLowerCase().trim()
+
+    const matchesSearch =
+      book.title.toLowerCase().includes(search) || book.author.toLowerCase().includes(search)
+
+    return matchesGenre && matchesSearch
+  })
+
+  // Conta quantos empréstimos existem em cada gênero
+  const loansByGenre = genres.map(genre => ({
+    genre,
+    count: loans.filter(book => book.genre === genre).length
+  }))
 
   return (
     <main className={dark ? 'dark' : ''}>
       <Header
         loanCount={loans.length}
         dark={dark}
+        loansByGenre={loansByGenre}
         onToggleTheme={handleToggleTheme}
       />
 
@@ -118,6 +134,8 @@ function App() {
         genres={genres}
         selectedGenre={selectedGenre}
         onGenreChange={setSelectedGenre}
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
       />
 
       <BookGrid
@@ -136,6 +154,7 @@ function App() {
 
       {/* Recebe os eventos diretamente pelo Event Bus */}
       <ActivityPanel />
+      <Footer />
     </main>
   )
 }
