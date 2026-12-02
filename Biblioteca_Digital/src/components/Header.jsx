@@ -7,6 +7,7 @@ function Header({ loanCount, onToggleTheme, dark }) {
 
       <p>Explore livros e descubra sua próxima leitura.</p>
 
+      {/* Exibe a quantidade atual de empréstimos */}
       <p>Empréstimos: {loanCount}</p>
 
       <Button onClick={onToggleTheme}>

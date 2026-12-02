@@ -12,6 +12,7 @@ function FilterBar({ genres, selectedGenre, onGenreChange }) {
       >
         <option value="Todos">Todos os gêneros</option>
 
+        {/* Cria uma opção para cada gênero recebido */}
         {genres.map(genre => (
           <option key={genre} value={genre}>
             {genre}

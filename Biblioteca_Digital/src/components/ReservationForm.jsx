@@ -30,7 +30,12 @@ function ReservationForm({ onReserve }) {
     const atIndex = trimmedEmail.indexOf('@')
     const dotIndex = trimmedEmail.lastIndexOf('.')
 
-    if (atIndex <= 0 || dotIndex <= atIndex + 1 || dotIndex === trimmedEmail.length - 1) {
+    // Verifica se existe texto antes e depois do @ e do ponto
+    if (
+      atIndex <= 0 ||
+      dotIndex <= atIndex + 1 ||
+      dotIndex === trimmedEmail.length - 1
+    ) {
       setError('Digite um e-mail válido.')
       setSuccess('')
       return
@@ -57,7 +62,10 @@ function ReservationForm({ onReserve }) {
           <Input
             id="reservation-name"
             value={name}
-            onChange={event => setName(event.target.value)}
+            onChange={event => {
+              setName(event.target.value)
+              setSuccess('')
+            }}
             placeholder="Digite seu nome"
           />
         </div>
@@ -68,7 +76,10 @@ function ReservationForm({ onReserve }) {
             id="reservation-email"
             type="email"
             value={email}
-            onChange={event => setEmail(event.target.value)}
+            onChange={event => {
+              setEmail(event.target.value)
+              setSuccess('')
+            }}
             placeholder="Digite seu e-mail"
           />
         </div>

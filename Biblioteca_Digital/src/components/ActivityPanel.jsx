@@ -6,12 +6,14 @@ function ActivityPanel() {
   const [activities, setActivities] = useState([])
 
   useEffect(() => {
+    // Inscreve o componente para receber eventos do Event Bus
     const unsubscribe = subscribe(event => {
       setActivities(currentActivities =>
         [event, ...currentActivities].slice(0, 5)
       )
     })
 
+    // Cancela a inscrição quando o componente é desmontado
     return unsubscribe
   }, [])
 

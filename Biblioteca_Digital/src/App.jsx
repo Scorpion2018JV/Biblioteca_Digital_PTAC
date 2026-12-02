@@ -11,10 +11,40 @@ import { publish } from '@/lib/eventBus'
 import { books, genres } from './data/books'
 
 function App() {
+  // Estados principais da aplicação
   const [currentBooks, setCurrentBooks] = useState(books)
   const [selectedGenre, setSelectedGenre] = useState('Todos')
   const [loans, setLoans] = useState([])
+  const [checkingBookId, setCheckingBookId] = useState(null)
+  const [dark, setDark] = useState(false)
 
+  // Alterna entre os temas claro e escuro
+  function handleToggleTheme() {
+    setDark(currentTheme => !currentTheme)
+  }
+
+  // Simula uma consulta de disponibilidade com atraso
+  function handleCheckAvailability(bookId) {
+    setCheckingBookId(bookId)
+
+    return new Promise(resolve => {
+      setTimeout(() => {
+        const selectedBook = currentBooks.find(book => book.id === bookId)
+
+        resolve(selectedBook ? selectedBook.available : false)
+      }, 1500)
+    }).then(available => {
+      if (available) {
+        alert('Este livro está disponível!')
+      } else {
+        alert('Este livro está indisponível.')
+      }
+
+      setCheckingBookId(null)
+    })
+  }
+
+  // Realiza o empréstimo e publica um evento
   function handleBorrow(bookId) {
     const selectedBook = currentBooks.find(book => book.id === bookId)
 
@@ -32,6 +62,7 @@ function App() {
     })
   }
 
+  // Devolve o livro e registra a atividade
   function handleReturn(bookId) {
     const returnedBook = loans.find(book => book.id === bookId)
 
@@ -45,21 +76,21 @@ function App() {
 
     setBooksAvailability(bookId, true)
 
-    //Publica o evento
     publish({
       type: 'return',
       message: `Livro "${returnedBook.title}" devolvido.`
     })
   }
 
+  // Publica o evento após uma reserva válida
   function handleReservation(reservation) {
-    //Publica o evento
     publish({
       type: 'reservation',
       message: `Reserva realizada por ${reservation.name}.`
     })
   }
 
+  // Atualiza a disponibilidade sem modificar a lista original
   function setBooksAvailability(bookId, available) {
     setCurrentBooks(currentBooks =>
       currentBooks.map(book =>
@@ -70,16 +101,17 @@ function App() {
     )
   }
 
+  // Filtra os livros conforme o gênero selecionado
   const filteredBooks = selectedGenre === 'Todos'
     ? currentBooks
     : currentBooks.filter(book => book.genre === selectedGenre)
 
   return (
-    <main>
+    <main className={dark ? 'dark' : ''}>
       <Header
         loanCount={loans.length}
-        dark={false}
-        onToggleTheme={() => console.log('Alternar tema')}
+        dark={dark}
+        onToggleTheme={handleToggleTheme}
       />
 
       <FilterBar
@@ -91,6 +123,8 @@ function App() {
       <BookGrid
         books={filteredBooks}
         onBorrow={handleBorrow}
+        onCheckAvailability={handleCheckAvailability}
+        checkingBookId={checkingBookId}
       />
 
       <LoanPanel
@@ -100,9 +134,10 @@ function App() {
 
       <ReservationForm onReserve={handleReservation} />
 
+      {/* Recebe os eventos diretamente pelo Event Bus */}
       <ActivityPanel />
     </main>
-  );
+  )
 }
 
-export default App;
+export default App

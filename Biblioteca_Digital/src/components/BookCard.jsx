@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
-function BookCard({ book, onBorrow }) {
+function BookCard({ book, onBorrow, onCheckAvailability, checking }) {
   return (
     <Card>
       <CardHeader>
@@ -22,6 +22,14 @@ function BookCard({ book, onBorrow }) {
           onClick={() => onBorrow(book.id)}
         >
           Emprestar
+        </Button>
+
+        <Button
+          variant="outline"
+          disabled={checking}
+          onClick={() => onCheckAvailability(book.id)}
+        >
+          {checking ? 'Consultando...' : 'Consultar disponibilidade'}
         </Button>
       </CardContent>
     </Card>

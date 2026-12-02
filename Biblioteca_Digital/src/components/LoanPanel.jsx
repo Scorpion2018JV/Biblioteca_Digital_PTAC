@@ -6,10 +6,11 @@ function LoanPanel({ loans, onReturn }) {
     <section>
       <h2>Meus empréstimos</h2>
 
-      {loans.length === 0 ? 
+      {loans.length === 0 ? (
         <p>Você ainda não possui livros emprestados.</p>
-       : 
+      ) : (
         <div>
+          {/* Exibe um cartão para cada livro emprestado */}
           {loans.map(book => (
             <Card key={book.id}>
               <CardHeader>
@@ -26,7 +27,7 @@ function LoanPanel({ loans, onReturn }) {
             </Card>
           ))}
         </div>
-      }
+      )}
     </section>
   )
 }
