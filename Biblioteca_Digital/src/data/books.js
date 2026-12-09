@@ -79,6 +79,46 @@ export const books = [
     genre: 'Mistério',
     pages: 256,
     available: false
+  },
+  {
+    id: 11,
+    title: 'O Nome do Vento',
+    author: 'Patrick Rothfuss',
+    genre: 'Fantasia',
+    pages: 656,
+    available: true
+  },
+  {
+    id: 12,
+    title: 'Jane Eyre',
+    author: 'Charlotte Brontë',
+    genre: 'Romance',
+    pages: 576,
+    available: true
+  },
+  {
+    id: 13,
+    title: 'Eu, Robô',
+    author: 'Isaac Asimov',
+    genre: 'Ficção científica',
+    pages: 320,
+    available: true
+  },
+  {
+    id: 14,
+    title: 'A Volta ao Mundo em 80 Dias',
+    author: 'Júlio Verne',
+    genre: 'Aventura',
+    pages: 256,
+    available: true
+  },
+  {
+    id: 15,
+    title: 'E Não Sobrou Nenhum',
+    author: 'Agatha Christie',
+    genre: 'Mistério',
+    pages: 400,
+    available: true
   }
 ]
 

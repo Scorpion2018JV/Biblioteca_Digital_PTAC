@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-
 import { subscribe } from '@/lib/eventBus'
 
 function ActivityPanel() {
@@ -18,15 +17,22 @@ function ActivityPanel() {
   }, [])
 
   return (
-    <section>
-      <h2>Atividades recentes</h2>
+    <section className="mb-8 border-t border-[#CBD8C6] pt-6 dark:border-[#405744]">
+      <h2 className="mb-4 text-xl font-bold text-[#294B35] dark:text-white">
+        Atividades recentes
+      </h2>
 
       {activities.length === 0 ? (
-        <p>Nenhuma atividade registrada.</p>
+        <p className="text-sm text-[#607260] dark:text-[#DCE8D8]">
+          Nenhuma atividade registrada.
+        </p>
       ) : (
-        <ul>
+        <ul className="space-y-2">
           {activities.map((activity, index) => (
-            <li key={index}>
+            <li
+              key={index}
+              className="rounded-lg bg-[#E7EDE2] p-3 text-sm text-[#405744] dark:bg-[#24372A] dark:text-[#DCE8D8]"
+            >
               {activity.message}
             </li>
           ))}

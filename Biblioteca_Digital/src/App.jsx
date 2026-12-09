@@ -123,38 +123,42 @@ function App() {
 
   return (
     <main className={dark ? 'dark' : ''}>
-      <Header
-        loanCount={loans.length}
-        dark={dark}
-        loansByGenre={loansByGenre}
-        onToggleTheme={handleToggleTheme}
-      />
+      <div className="min-h-screen bg-[#F1F4ED] px-4 py-8 text-[#294B35] dark:bg-[#17251C] dark:text-white sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <Header
+            loanCount={loans.length}
+            dark={dark}
+            loansByGenre={loansByGenre}
+            onToggleTheme={handleToggleTheme}
+          />
 
-      <FilterBar
-        genres={genres}
-        selectedGenre={selectedGenre}
-        onGenreChange={setSelectedGenre}
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
-      />
+          <FilterBar
+            genres={genres}
+            selectedGenre={selectedGenre}
+            onGenreChange={setSelectedGenre}
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+          />
 
-      <BookGrid
-        books={filteredBooks}
-        onBorrow={handleBorrow}
-        onCheckAvailability={handleCheckAvailability}
-        checkingBookId={checkingBookId}
-      />
+          <BookGrid
+            books={filteredBooks}
+            onBorrow={handleBorrow}
+            onCheckAvailability={handleCheckAvailability}
+            checkingBookId={checkingBookId}
+          />
 
-      <LoanPanel
-        loans={loans}
-        onReturn={handleReturn}
-      />
+          <LoanPanel
+            loans={loans}
+            onReturn={handleReturn}
+          />
 
-      <ReservationForm onReserve={handleReservation} />
+          <ReservationForm onReserve={handleReservation} />
 
-      {/* Recebe os eventos diretamente pelo Event Bus */}
-      <ActivityPanel />
-      <Footer />
+          {/* Recebe os eventos diretamente pelo Event Bus */}
+          <ActivityPanel />
+          <Footer />
+        </div>
+      </div>
     </main>
   )
 }

@@ -3,12 +3,12 @@ import BookCard from './BookCard'
 function BookGrid({ books, onBorrow, onCheckAvailability, checkingBookId }) {
   return (
     <section className="mb-8">
-      <h2 className="mb-4 text-xl font-bold text-zinc-800 dark:text-white">
+      <h2 className="mb-4 text-xl font-bold text-[#294B35] dark:text-white">
         Catálogo de livros
       </h2>
 
       {books.length === 0 ? (
-        <p className="rounded-xl border bg-white p-6 text-center text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-xl border border-[#DCE5D8] bg-[#E7EDE2] p-6 text-center text-[#557A5B] dark:border-[#405744] dark:bg-[#24372A] dark:text-[#DCE8D8]">
           Nenhum livro encontrado.
         </p>
       ) : (
