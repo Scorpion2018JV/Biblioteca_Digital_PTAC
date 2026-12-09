@@ -1,4 +1,3 @@
-
 // Lista de livros disponíveis na biblioteca
 export const books = [
   {
