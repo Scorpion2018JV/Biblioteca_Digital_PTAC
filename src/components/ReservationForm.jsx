@@ -8,6 +8,17 @@ function ReservationForm({ onReserve }) {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
+  // Ao digitar, o erro some
+  function handleNameChange(event) {
+    setName(event.target.value)
+    setError('')
+  }
+
+  function handleEmailChange(event) {
+    setEmail(event.target.value)
+    setError('')
+  }
+
   function handleSubmit(event) {
     event.preventDefault()
     const trimmedName = name.trim()
@@ -39,12 +50,12 @@ function ReservationForm({ onReserve }) {
   }
 
   return (
-    <section className="mb-8 rounded-xl border border-[#DCE5D8] bg-[#E7EDE2] p-5 dark:border-[#405744] dark:bg-[#24372A]">
+    <section id="reserva" className="mb-8 rounded-xl border border-[#DCE5D8] bg-[#E7EDE2] p-5 dark:border-[#405744] dark:bg-[#24372A]">
       <h2 className="mb-4 text-xl font-bold text-[#294B35] dark:text-white">
         Reservar livro
       </h2>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <div>
           <label
             htmlFor="reservation-name"
@@ -56,7 +67,7 @@ function ReservationForm({ onReserve }) {
           <Input
             id="reservation-name"
             value={name}
-            onChange={event => setName(event.target.value)}
+            onChange={handleNameChange}
             placeholder="Digite seu nome"
             className="w-full border-[#CBD8C6] bg-[#FAFCF8] text-[#294B35] placeholder:text-[#82917D] dark:border-[#506653] dark:bg-[#17251C] dark:text-white"
           />
@@ -74,7 +85,7 @@ function ReservationForm({ onReserve }) {
             id="reservation-email"
             type="email"
             value={email}
-            onChange={event => setEmail(event.target.value)}
+            onChange={handleEmailChange}
             placeholder="Digite seu e-mail"
             className="w-full border-[#CBD8C6] bg-[#FAFCF8] text-[#294B35] placeholder:text-[#82917D] dark:border-[#506653] dark:bg-[#17251C] dark:text-white"
           />

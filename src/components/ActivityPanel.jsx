@@ -28,9 +28,9 @@ function ActivityPanel() {
         </p>
       ) : (
         <ul className="space-y-2">
-          {activities.map((activity, index) => (
+          {activities.map(activity => (
             <li
-              key={index}
+              key={activity.id}
               className="rounded-lg bg-[#E7EDE2] p-3 text-sm text-[#405744] dark:bg-[#24372A] dark:text-[#DCE8D8]"
             >
               {activity.message}
