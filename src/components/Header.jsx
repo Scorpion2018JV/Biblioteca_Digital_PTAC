@@ -10,7 +10,9 @@ function Header({ loanCount, loansByGenre, onToggleTheme, dark }) {
           </h1>
 
           <p className="mt-1 text-sm text-green-100">
-            Explore livros e descubra sua próxima leitura.
+            <span className="hidden sm:inline">
+              Explore livros e descubra sua próxima leitura.
+            </span>
           </p>
         </div>
 
@@ -24,7 +26,7 @@ function Header({ loanCount, loansByGenre, onToggleTheme, dark }) {
 
       <div className="mt-6 border-t border-white/20 pt-4">
         <p className="font-semibold">
-          Empréstimos: {loanCount}
+          {`Empréstimos (${loanCount})`}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-2">
