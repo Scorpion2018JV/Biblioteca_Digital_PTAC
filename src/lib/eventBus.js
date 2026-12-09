@@ -1,6 +1,9 @@
 // Lista de funções inscritas para receber eventos
 let listeners = []
 
+// Contador usado para dar um id único a cada evento
+let nextEventId = 1
+
 /**
  * Inscreve uma função para receber eventos.
  * @param {Function} listener - Função que receberá os eventos.
@@ -16,8 +19,11 @@ export function subscribe(listener) {
 
 /**
  * Envia um evento para todas as funções inscritas.
- * @param {Object} event - Informações do evento.
+ * @param {Object} event - Informações do evento (type e message).
  */
-export function publish(event) {
-  listeners.forEach(listener => listener(event))
+export function emit(event) {
+  const eventWithId = { id: nextEventId, ...event }
+  nextEventId = nextEventId + 1
+
+  listeners.forEach(listener => listener(eventWithId))
 }

@@ -1,8 +1,15 @@
 import BookCard from './BookCard'
 
-function BookGrid({ books, onBorrow, onCheckAvailability, checkingBookId }) {
+function BookGrid({
+  books,
+  loans,
+  onBorrow,
+  onCheckAvailability,
+  checkingBookId,
+  availabilityResults
+}) {
   return (
-    <section className="mb-8">
+    <section id="catalogo" className="mb-8">
       <h2 className="mb-4 text-xl font-bold text-[#294B35] dark:text-white">
         Catálogo de livros
       </h2>
@@ -17,9 +24,11 @@ function BookGrid({ books, onBorrow, onCheckAvailability, checkingBookId }) {
             <BookCard
               key={book.id}
               book={book}
+              loaned={loans.includes(book.id)}
               onBorrow={onBorrow}
               onCheckAvailability={onCheckAvailability}
-              checking={checkingBookId === book.id}
+              checkingBookId={checkingBookId}
+              result={availabilityResults[book.id]}
             />
           ))}
         </div>

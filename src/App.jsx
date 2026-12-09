@@ -6,111 +6,111 @@ import FilterBar from './components/FilterBar'
 import LoanPanel from './components/LoanPanel'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
-import { publish } from '@/lib/eventBus'
 import Footer from './components/Footer'
+import { emit } from '@/lib/eventBus'
 
 import { books, genres } from './data/books'
 
 function App() {
   // Estados principais da aplicação
-  const [currentBooks, setCurrentBooks] = useState(books)
   const [selectedGenre, setSelectedGenre] = useState('Todos')
-  const [loans, setLoans] = useState([])
-  const [checkingBookId, setCheckingBookId] = useState(null)
-  const [dark, setDark] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const [loans, setLoans] = useState([]) // guarda só os ids dos livros emprestados
+  const [checkingBookId, setCheckingBookId] = useState(null)
+  const [availabilityResults, setAvailabilityResults] = useState({})
+  const [dark, setDark] = useState(false)
 
   // Alterna entre os temas claro e escuro
   function handleToggleTheme() {
     setDark(currentTheme => !currentTheme)
   }
 
-  // Simula uma consulta de disponibilidade com atraso
-  function handleCheckAvailability(bookId) {
-    setCheckingBookId(bookId)
+  // Troca o gênero ativo e registra a atividade
+  function handleGenreChange(genre) {
+    setSelectedGenre(genre)
 
-    return new Promise(resolve => {
-      setTimeout(() => {
-        const selectedBook = currentBooks.find(book => book.id === bookId)
-
-        resolve(selectedBook ? selectedBook.available : false)
-      }, 1500)
-    }).then(available => {
-      if (available) {
-        alert('Este livro está disponível!')
-      } else {
-        alert('Este livro está indisponível.')
-      }
-
-      setCheckingBookId(null)
+    emit({
+      type: 'filter',
+      message: `Filtro aplicado: ${genre}.`
     })
   }
 
-  // Realiza o empréstimo e publica um evento
+  // Empresta o livro (sem mexer no array original) e avisa o painel
   function handleBorrow(bookId) {
-    const selectedBook = currentBooks.find(book => book.id === bookId)
+    const selectedBook = books.find(book => book.id === bookId)
 
-    if (!selectedBook || !selectedBook.available) {
+    // Livro indisponível ou já emprestado não entra de novo
+    if (!selectedBook.available || loans.includes(bookId)) {
       return
     }
 
-    setBooksAvailability(bookId, false)
+    setLoans(currentLoans => [...currentLoans, bookId])
 
-    setLoans(currentLoans => [...currentLoans, selectedBook])
-
-    publish({
+    emit({
       type: 'borrow',
       message: `Livro "${selectedBook.title}" emprestado.`
     })
   }
 
-  // Devolve o livro e registra a atividade
+  // Devolve o livro: remove o id da lista de empréstimos
   function handleReturn(bookId) {
-    const returnedBook = loans.find(book => book.id === bookId)
+    const returnedBook = books.find(book => book.id === bookId)
 
-    if (!returnedBook) {
-      return
-    }
+    setLoans(currentLoans => currentLoans.filter(id => id !== bookId))
 
-    setLoans(currentLoans =>
-      currentLoans.filter(book => book.id !== bookId)
-    )
-
-    setBooksAvailability(bookId, true)
-
-    publish({
+    emit({
       type: 'return',
       message: `Livro "${returnedBook.title}" devolvido.`
     })
   }
 
-  // Publica o evento após uma reserva válida
+  // Avisa o painel depois de uma reserva válida
   function handleReservation(reservation) {
-    publish({
+    emit({
       type: 'reservation',
       message: `Reserva realizada por ${reservation.name}.`
     })
   }
 
-  // Atualiza a disponibilidade sem modificar a lista original
-  function setBooksAvailability(bookId, available) {
-    setCurrentBooks(currentBooks =>
-      currentBooks.map(book =>
-        book.id === bookId
-          ? { ...book, available }
-          : book
-      )
-    )
+  // Simula uma consulta que demora: Promise + setTimeout (macrotask)
+  function handleCheckAvailability(bookId) {
+    const selectedBook = books.find(book => book.id === bookId)
+    const available = selectedBook.available && !loans.includes(bookId)
+
+    setCheckingBookId(bookId)
+
+    new Promise(resolve => {
+      setTimeout(() => resolve(available), 1500)
+    }).then(isAvailable => {
+      const message = isAvailable
+        ? 'Disponível para empréstimo'
+        : 'Indisponível no momento'
+
+      setAvailabilityResults(currentResults => ({
+        ...currentResults,
+        [bookId]: message
+      }))
+      setCheckingBookId(null)
+
+      emit({
+        type: 'check',
+        message: `Consulta concluída: "${selectedBook.title}".`
+      })
+    })
   }
 
+  // Livros emprestados, calculados a partir dos ids (não é outro estado)
+  const loanedBooks = books.filter(book => loans.includes(book.id))
+
   // Filtra os livros pelo gênero e pelo título ou autor
-  const filteredBooks = currentBooks.filter(book => {
+  const filteredBooks = books.filter(book => {
     const matchesGenre = selectedGenre === 'Todos' || book.genre === selectedGenre
 
     const search = searchTerm.toLowerCase().trim()
 
     const matchesSearch =
-      book.title.toLowerCase().includes(search) || book.author.toLowerCase().includes(search)
+      book.title.toLowerCase().includes(search) ||
+      book.author.toLowerCase().includes(search)
 
     return matchesGenre && matchesSearch
   })
@@ -118,7 +118,7 @@ function App() {
   // Conta quantos empréstimos existem em cada gênero
   const loansByGenre = genres.map(genre => ({
     genre,
-    count: loans.filter(book => book.genre === genre).length
+    count: loanedBooks.filter(book => book.genre === genre).length
   }))
 
   return (
@@ -135,20 +135,22 @@ function App() {
           <FilterBar
             genres={genres}
             selectedGenre={selectedGenre}
-            onGenreChange={setSelectedGenre}
+            onGenreChange={handleGenreChange}
             searchTerm={searchTerm}
             onSearchChange={setSearchTerm}
           />
 
           <BookGrid
             books={filteredBooks}
+            loans={loans}
             onBorrow={handleBorrow}
             onCheckAvailability={handleCheckAvailability}
             checkingBookId={checkingBookId}
+            availabilityResults={availabilityResults}
           />
 
           <LoanPanel
-            loans={loans}
+            loans={loanedBooks}
             onReturn={handleReturn}
           />
 

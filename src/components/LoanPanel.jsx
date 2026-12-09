@@ -14,22 +14,22 @@ function LoanPanel({ loans, onReturn }) {
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {loans.map(book => (
-            <Card key={book.id} className="border-[#DCE5D8] bg-[#FAFCF8] dark:border-[#405744] dark:bg-[#17251C]">
+          {loans.map(({ id, title, author }) => (
+            <Card key={id} className="border-[#DCE5D8] bg-[#FAFCF8] dark:border-[#405744] dark:bg-[#17251C]">
               <CardHeader>
                 <CardTitle className="text-base text-[#294B35] dark:text-white">
-                  {book.title}
+                  {title}
                 </CardTitle>
               </CardHeader>
 
               <CardContent className="flex flex-col gap-3">
                 <p className="text-sm text-[#607260] dark:text-[#DCE8D8]">
-                  Autor: {book.author}
+                  Autor: {author}
                 </p>
 
                 <Button
                   variant="outline"
-                  onClick={() => onReturn(book.id)}
+                  onClick={() => onReturn(id)}
                   className="w-full border-[#AFC2AA] text-[#405744] hover:bg-[#E7EDE2] dark:border-[#607A62] dark:text-[#DCE8D8] dark:hover:bg-[#344B38]"
                 >
                   Devolver
